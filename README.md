@@ -28,6 +28,7 @@ Currently under active development. Implemented foundations:
 - **Database Foundation:** PostgreSQL 17, SQLAlchemy 2.x `Environment` and `EnvironmentVersion` models, Alembic migrations, and database tests.
 - **Backend API & CORS:** FastAPI `GET /api/health` endpoint and configurable `CORS_ALLOWED_ORIGINS`.
 - **Frontend Foundation:** Next.js App Router shell, TypeScript strict mode, Tailwind CSS v4, light/dark themes, route foundations, typed API client, and live `GET /api/health` connectivity status.
+- **Core Environment Engine:** Domain-independent `BaseEnvironment`, strict Pydantic action validation, deep-copy state isolation, seeded determinism (`np.random.default_rng`), Gymnasium adapter (`BaseGymAdapter`), and `InventoryCounterEnvironment` demonstration environment.
 
 ## Backend & Database Setup
 
@@ -89,8 +90,11 @@ uvicorn app.main:app --reload
 # Verify health endpoint (in another terminal)
 curl http://127.0.0.1:8000/api/health
 
-# Run automated backend tests (uses isolated agentbench_test database)
+# Run all backend tests (environment engine tests + DB/health tests)
 pytest -v
+
+# Run only in-memory environment engine tests (no PostgreSQL or network required)
+pytest tests/environments -v
 ```
 
 ## Frontend Setup & Development
@@ -140,4 +144,5 @@ npm run build       # Next.js production build
 
 - Database design and planned 10-table schema: [docs/database-design.md](docs/database-design.md)
 - Frontend architecture and API integration: [docs/frontend-architecture.md](docs/frontend-architecture.md)
+- Core environment engine and Gymnasium adapter: [docs/environment-engine.md](docs/environment-engine.md)
 

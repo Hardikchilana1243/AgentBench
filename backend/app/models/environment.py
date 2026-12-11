@@ -68,20 +68,3 @@ class Environment(Base):
 
     def __repr__(self) -> str:
         return f"<Environment id={self.id} slug={self.slug!r} is_active={self.is_active}>"
-
-    updated_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True),
-        nullable=False,
-        server_default=func.now(),
-        onupdate=func.now(),
-    )
-
-    versions: Mapped[list["EnvironmentVersion"]] = relationship(
-        "EnvironmentVersion",
-        back_populates="environment",
-        passive_deletes=True,
-        order_by="EnvironmentVersion.version_number",
-    )
-
-    def __repr__(self) -> str:
-        return f"<Environment id={self.id} slug={self.slug!r} is_active={self.is_active}>"
